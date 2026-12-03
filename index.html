@@ -3,1105 +3,754 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="Abhishek Yadav - Creative Developer, Robotics Enthusiast and Game Creator">
-<title>Abhishek Yadav | Creative Developer</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#080706">
+<title>Abhishek | Portfolio</title>
 
 <style>
 :root {
- --bg:#080808;
- --panel:#12110e;
- --gold:#f7bd43;
- --text:#f5f2eb;
- --muted:#aaa49a;
- --line:rgba(247,189,67,.2);
+  --bg:#080706;
+  --gold:#d7a85e;
+  --light:#ffe09a;
+  --text:#f7f1e8;
+  --muted:#b9ad9c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+
+/* INTRO SCREEN */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  min-height:100vh;
+  min-height:100svh;
+  background:radial-gradient(ellipse at center,#24170c,#100c08 50%,#070605);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:25px 15px;
+  transition:opacity .8s,visibility .8s;
+}
+#intro.done{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.intro-kicker{
+  color:#d8bd8c;
+  letter-spacing:.4em;
+  font-size:clamp(10px,2.6vw,16px);
+  text-align:center;
+  margin-bottom:30px;
+}
+.intro-name{
+  font-size:clamp(36px,9vw,68px);
+  font-weight:900;
+  letter-spacing:.04em;
+  margin-bottom:24px;
+}
+.intro-tag{
+  color:#d8c9b2;
+  letter-spacing:.3em;
+  font-size:clamp(10px,2.8vw,16px);
+  margin-bottom:15px;
 }
 
-* {
- box-sizing:border-box;
- margin:0;
- padding:0;
+/* WOODEN DOUBLE DOORS */
+.door-frame{
+  width:min(92vw,650px);
+  height:min(105vw,58svh);
+  min-height:300px;
+  max-height:700px;
+  border:6px solid #b9823e;
+  padding:16px;
+  display:flex;
+  gap:10px;
+  perspective:1400px;
+  box-shadow:
+    0 0 0 7px #2b1b0f,
+    0 0 0 11px #8c5d2f,
+    0 20px 80px #000;
+  cursor:pointer;
+}
+.door{
+  flex:1;
+  position:relative;
+  border:5px solid #c18b4b;
+  background:repeating-linear-gradient(
+    90deg,
+    #29170d 0 16px,
+    #4a2a15 17px 29px,
+    #321b0e 30px 46px,
+    #5b3219 47px 55px
+  );
+  box-shadow:inset 0 0 24px #000;
+  transform-style:preserve-3d;
+  transition:transform 1.65s cubic-bezier(.72,0,.18,1);
+  z-index:2;
+}
+.door:before{
+  content:"";
+  position:absolute;
+  inset:5%;
+  border:5px solid #b77d3e;
+}
+.door:after{
+  content:"";
+  position:absolute;
+  inset:10% 12%;
+  border:4px solid #bd8748;
+}
+.door.left{transform-origin:left center}
+.door.right{transform-origin:right center}
+
+#intro.opening .door.left{
+  transform:rotateY(-112deg);
+}
+#intro.opening .door.right{
+  transform:rotateY(112deg);
+}
+.knob{
+  position:absolute;
+  top:50%;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff1ad,#d9ae54 55%,#80551f);
+  z-index:3;
+}
+.left .knob{right:-18px}
+.right .knob{left:-18px}
+
+.intro-actions{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:40px;
+}
+.open-btn{
+  border:0;
+  border-radius:999px;
+  padding:18px 30px;
+  background:linear-gradient(135deg,#ffe49b,#e9b64e);
+  color:#211507;
+  font-weight:800;
+  cursor:pointer;
+}
+.skip-btn{
+  border:1px solid #d6b477;
+  background:#100c08;
+  color:#e8d8bd;
+  border-radius:999px;
+  padding:15px 24px;
+  cursor:pointer;
 }
 
-html {
- scroll-behavior:smooth;
- scroll-padding-top:85px;
+/* MAIN WEBSITE */
+#site{
+  opacity:0;
+  transition:opacity .8s;
+}
+#site.visible{opacity:1}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#090807ef;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid #ffffff12;
+}
+.nav{
+  max-width:1100px;
+  margin:auto;
+  padding:18px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-weight:900;
+  color:var(--gold);
+  font-size:23px;
+}
+.navlinks{
+  display:flex;
+  gap:25px;
+  color:#ded2c0;
+  font-size:14px;
+}
+.navlinks a:hover{color:var(--light)}
+.menu-btn{
+  display:none;
+  background:none;
+  border:1px solid #8c6b3e;
+  color:var(--light);
+  padding:8px 12px;
+  border-radius:8px;
 }
 
-body {
- background:var(--bg);
- color:var(--text);
- font-family:"DM Sans",sans-serif;
- overflow-x:hidden;
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:90px 24px;
+}
+.hero{
+  min-height:78vh;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:40px;
+}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:.3em;
+  font-size:12px;
+  margin-bottom:18px;
+}
+h1{
+  font-size:clamp(46px,8vw,86px);
+  line-height:.98;
+  margin-bottom:22px;
+}
+h1 span,.gold{color:var(--gold)}
+.hero p,.section-intro{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:620px;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 20px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  color:var(--light);
+  font-weight:700;
+}
+.btn.primary{
+  background:var(--gold);
+  color:#160f07;
+}
+.monogram{
+  width:min(100%,330px);
+  aspect-ratio:1;
+  border:1px solid #8c6436;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:auto;
+  background:radial-gradient(circle,#3b2815,#100c08 68%);
+  box-shadow:0 0 80px #b77d3e22;
+}
+.monogram span{
+  font-size:clamp(70px,14vw,120px);
+  font-weight:900;
+  color:#e5bd78;
 }
 
-body::before {
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- pointer-events:none;
- background:
- radial-gradient(ellipse at 80% 12%,rgba(247,189,67,.11),transparent 30%),
- radial-gradient(ellipse at 5% 60%,rgba(247,189,67,.06),transparent 32%);
+.section-title{
+  font-size:clamp(30px,5vw,48px);
+  margin-bottom:16px;
 }
-
-a {
- color:inherit;
- text-decoration:none;
+.section-title:after{
+  content:"";
+  display:block;
+  width:64px;
+  height:3px;
+  background:var(--gold);
+  margin-top:15px;
 }
-
-button {
- font:inherit;
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
 }
-
-.wrap {
- width:min(1160px,calc(100% - 40px));
- margin:auto;
+.panel,.project{
+  background:linear-gradient(145deg,#17120d,#0e0c09);
+  border:1px solid #6e512d66;
+  border-radius:18px;
+  padding:26px;
 }
-
-.gold {color:var(--gold)}
-
-.eyebrow {
- color:var(--gold);
- font:700 11px "Space Grotesk";
- letter-spacing:3px;
- margin-bottom:14px;
+.panel p,.project p{
+  color:var(--muted);
+  line-height:1.8;
 }
-
-.section {
- padding:90px 0;
- border-bottom:1px solid var(--line);
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+  margin-top:30px;
 }
-
-.section-heading {
- font:700 clamp(36px,5vw,60px)/1 "Space Grotesk";
- letter-spacing:-3px;
- margin-bottom:17px;
+.project{
+  transition:transform .25s,border-color .25s;
 }
-
-.section-lead {
- color:var(--muted);
- line-height:1.7;
- max-width:600px;
+.project:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
 }
-
-/* NAVIGATION */
-
-header {
- height:76px;
- position:sticky;
- top:0;
- z-index:100;
- background:rgba(8,8,8,.88);
- backdrop-filter:blur(18px);
- border-bottom:1px solid var(--line);
+.number{
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:.2em;
 }
-
-.nav {
- height:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
+.project h3{
+  font-size:22px;
+  margin:14px 0 10px;
 }
-
-.brand {
- font:700 20px "Space Grotesk";
+.project p{font-size:14px}
+.tags,.skills{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:18px;
 }
-
-.brand span {color:var(--gold)}
-
-.navlinks {
- display:flex;
- gap:28px;
- align-items:center;
-}
-
-.navlinks a {
- color:#d5d0c6;
- font-size:13px;
- transition:.3s;
-}
-
-.navlinks a:hover,
-.navlinks a.active {
- color:var(--gold);
-}
-
-.nav-cta,
-.btn {
- display:inline-flex;
- align-items:center;
- justify-content:center;
- border:1px solid var(--gold);
- border-radius:50px;
- padding:13px 20px;
- font-size:13px;
- font-weight:800;
- background:linear-gradient(135deg,#ffe3a0,#f7bd43);
- color:#171006;
- transition:.3s;
- cursor:pointer;
-}
-
-.btn:hover,
-.nav-cta:hover {
- transform:translateY(-3px);
- box-shadow:0 10px 30px #f7bd4330;
-}
-
-.btn.secondary {
- background:transparent;
- color:var(--gold);
-}
-
-.menu {
- display:none;
- color:var(--gold);
- background:#12110e;
- border:1px solid var(--line);
- padding:9px 13px;
- border-radius:10px;
- font-size:20px;
-}
-
-/* HERO */
-
-.hero {
- min-height:670px;
- display:grid;
- grid-template-columns:1.1fr .9fr;
- align-items:center;
- gap:30px;
- padding:70px 0;
-}
-
-.availability {
- display:inline-flex;
- align-items:center;
- gap:9px;
- border:1px solid var(--line);
- padding:9px 14px;
- border-radius:30px;
- font-size:11px;
- margin-bottom:25px;
-}
-
-.dot {
- width:8px;
- height:8px;
- border-radius:50%;
- background:#a8d68a;
- box-shadow:0 0 12px #a8d68a;
-}
-
-.hero h1 {
- font:700 clamp(65px,9vw,115px)/.85 "Space Grotesk";
- letter-spacing:-9px;
-}
-
-.hero h1 span {
- display:block;
- color:transparent;
- -webkit-text-stroke:1px #e9dfcb;
-}
-
-.role {
- font:700 clamp(24px,3vw,37px) "Space Grotesk";
- margin:25px 0 13px;
-}
-
-.hero-desc {
- color:#c8c1b5;
- line-height:1.8;
- max-width:520px;
- font-size:15px;
-}
-
-.chips {
- display:flex;
- flex-wrap:wrap;
- gap:9px;
- margin:24px 0 30px;
-}
-
-.chips span {
- border:1px solid var(--line);
- border-radius:30px;
- padding:9px 13px;
- font-size:11px;
-}
-
-.actions {
- display:flex;
- flex-wrap:wrap;
- gap:12px;
-}
-
-/* HERO GRAPHIC */
-
-.hero-art {
- height:450px;
- position:relative;
- display:grid;
- place-items:center;
-}
-
-.orbit {
- position:absolute;
- width:min(390px,90%);
- aspect-ratio:1;
- border:1px solid #f7bd4370;
- border-radius:50%;
- animation:pulse 5s infinite ease-in-out;
-}
-
-.orbit::before {
- content:"";
- position:absolute;
- inset:25px;
- border:1px solid var(--line);
- border-radius:50%;
-}
-
-.monogram {
- width:min(290px,72%);
- aspect-ratio:1;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:radial-gradient(circle,#493516,#14110b 65%,#080808);
- border:1px solid var(--gold);
- box-shadow:0 0 80px #f7bd4320;
- font:700 clamp(80px,12vw,125px) "Space Grotesk";
- color:#f5d38b;
-}
-
-.float-tag {
- position:absolute;
- border:1px solid var(--line);
- background:#11100d;
- padding:12px 15px;
- border-radius:12px;
- font-size:11px;
-}
-
-.tag-one {top:15%;right:0}
-.tag-two {bottom:15%;left:0}
-.tag-three {bottom:5%;right:5%}
-
-@keyframes pulse {
- 50% {transform:scale(1.04)}
-}
-
-/* ABOUT */
-
-.about-grid {
- display:grid;
- grid-template-columns:.8fr 1.2fr;
- gap:65px;
-}
-
-.about-note {
- border-left:2px solid var(--gold);
- padding:8px 20px;
- color:#e9d6ad;
- font:italic 20px/1.6 Georgia;
- margin-top:25px;
-}
-
-.about-copy {
- color:#c8c1b5;
- line-height:1.9;
- font-size:15px;
-}
-
-.stats {
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin-top:28px;
-}
-
-.stat {
- padding:18px;
- border:1px solid var(--line);
- border-radius:14px;
- background:var(--panel);
-}
-
-.stat b {
- display:block;
- color:var(--gold);
- font:700 25px "Space Grotesk";
-}
-
-.stat span {
- color:var(--muted);
- font-size:10px;
-}
-
-/* PROJECTS */
-
-.projects-head {
- margin-bottom:30px;
-}
-
-.project-grid {
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:18px;
-}
-
-.project {
- overflow:hidden;
- border:1px solid var(--line);
- border-radius:18px;
- background:linear-gradient(145deg,#171612,#0d0d0c);
- transition:.35s;
-}
-
-.project:hover {
- transform:translateY(-7px);
- border-color:var(--gold);
- box-shadow:0 20px 40px #0008;
-}
-
-.project-art {
- height:190px;
- display:grid;
- place-items:center;
- position:relative;
- overflow:hidden;
- background:radial-gradient(circle,#493516,#17130c 60%,#0b0b0a);
-}
-
-.project-art::before {
- content:"";
- position:absolute;
- width:150px;
- height:150px;
- border:1px solid #f7bd4370;
- border-radius:50%;
- box-shadow:0 0 40px #f7bd4320;
-}
-
-.project-symbol {
- z-index:1;
- font:700 55px "Space Grotesk";
- color:#f5d38b;
-}
-
-.robot {
- background:radial-gradient(circle,#28352c,#101713);
-}
-
-.robot .project-symbol {color:#a8d8ae}
-
-.game {
- background:radial-gradient(circle,#33264c,#120e1b);
-}
-
-.game .project-symbol {color:#c7b2ff}
-
-.app {
- background:radial-gradient(circle,#173b48,#0a1519);
-}
-
-.app .project-symbol {color:#a2e8f4}
-
-.project-body {
- padding:20px;
-}
-
-.project-meta {
- color:var(--gold);
- font:700 10px "Space Grotesk";
- letter-spacing:2px;
-}
-
-.project h3 {
- font:700 21px "Space Grotesk";
- margin:10px 0;
-}
-
-.project p {
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
+.tags span{
+  font-size:11px;
+  color:#e6c68d;
+  border:1px solid #8d683b;
+  padding:6px 9px;
+  border-radius:99px;
 }
 
 /* JOURNEY */
-
-.timeline {
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:15px;
- margin-top:40px;
+.timeline{
+  border-left:1px solid #8d683b;
+  margin:35px 0 0 8px;
+  padding-left:28px;
 }
-
-.milestone {
- position:relative;
- padding-top:35px;
- border-top:1px solid var(--gold);
+.timeline-item{
+  position:relative;
+  margin-bottom:28px;
 }
-
-.milestone::before {
- content:"";
- position:absolute;
- top:-7px;
- left:0;
- width:13px;
- height:13px;
- background:var(--gold);
- border-radius:50%;
- box-shadow:0 0 15px #f7bd4380;
+.timeline-item:before{
+  content:"";
+  position:absolute;
+  width:11px;
+  height:11px;
+  border-radius:50%;
+  background:var(--gold);
+  left:-34px;
+  top:4px;
 }
-
-.milestone time {
- color:var(--gold);
- font-weight:700;
- font-size:12px;
-}
-
-.milestone h3 {
- font:700 16px "Space Grotesk";
- margin:9px 0;
-}
-
-.milestone p {
- color:var(--muted);
- font-size:12px;
- line-height:1.7;
+.timeline-item p{
+  color:var(--muted);
+  line-height:1.7;
+  margin-top:8px;
 }
 
 /* SKILLS */
-
-.skill-layout {
- display:grid;
- grid-template-columns:.7fr 1.3fr;
- gap:55px;
- align-items:center;
-}
-
-.skill-grid {
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
-}
-
-.skill {
- min-height:95px;
- border:1px solid var(--line);
- border-radius:14px;
- display:grid;
- place-items:center;
- background:var(--panel);
- transition:.3s;
-}
-
-.skill:hover {
- transform:translateY(-5px);
- border-color:var(--gold);
-}
-
-.skill b {
- color:var(--gold);
- font:700 19px "Space Grotesk";
-}
-
-.skill span {
- color:#d0c9bd;
- font-size:11px;
+.skills span{
+  padding:13px 18px;
+  border:1px solid #76552e;
+  border-radius:10px;
+  background:#15100b;
+  color:#e9d1a5;
 }
 
 /* CONTACT */
-
-.contact {
- padding:80px 0;
- background:radial-gradient(ellipse at 80% 100%,#5b3a101f,transparent 45%);
+.contact-box{
+  margin-top:28px;
+  padding:32px;
+  border:1px solid #8d683b;
+  border-radius:18px;
+  background:linear-gradient(135deg,#1b140c,#0d0b08);
+}
+.contact-box p{
+  color:var(--muted);
+  line-height:1.8;
+  margin:10px 0 20px;
+}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#918575;
+  border-top:1px solid #ffffff12;
+  font-size:13px;
 }
 
-.contact-box {
- border:1px solid var(--line);
- border-radius:22px;
- padding:45px;
- background:linear-gradient(130deg,#17140e,#0b0b0a);
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:25px;
+/* SCROLL ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s,transform .7s;
 }
-
-.contact-box h2 {
- font:700 clamp(38px,6vw,65px)/1 "Space Grotesk";
- letter-spacing:-4px;
- margin-bottom:15px;
-}
-
-.contact-box p {
- color:var(--muted);
- line-height:1.7;
-}
-
-.email {
- color:var(--gold);
- margin-top:13px;
- overflow-wrap:anywhere;
-}
-
-.footer {
- padding:25px 0;
- color:#898276;
- font-size:11px;
-}
-
-.footer-inner {
- display:flex;
- justify-content:space-between;
- gap:15px;
-}
-
-.footer b {color:var(--gold)}
-
-/* REVEAL ANIMATION */
-
-.reveal {
- opacity:0;
- transform:translateY(25px);
- transition:opacity .7s,transform .7s;
-}
-
-.reveal.show {
- opacity:1;
- transform:translateY(0);
-}
-
-/* WOODEN DOOR INTRO */
-
-.door-intro {
- position:fixed;
- inset:0;
- z-index:1000;
- background:radial-gradient(ellipse at center,#4a2d13,#0a0704 70%);
- display:grid;
- place-items:center;
- perspective:1400px;
- transition:opacity .8s,visibility .8s;
-}
-
-.door-intro.hide {
- opacity:0;
- visibility:hidden;
- pointer-events:none;
-}
-
-.door-title {
- position:absolute;
- top:12%;
- text-align:center;
- z-index:3;
-}
-
-.door-title small {
- color:#e7c27d;
- letter-spacing:4px;
- font-size:10px;
-}
-
-.door-title h2 {
- font:700 clamp(35px,7vw,68px) "Space Grotesk";
- margin:12px;
-}
-
-.door-title p {
- color:#dfcda9;
- font-size:11px;
- letter-spacing:3px;
-}
-
-.doors {
- position:absolute;
- inset:24% 7% 13%;
- display:grid;
- grid-template-columns:1fr 1fr;
- max-width:650px;
- margin:auto;
- border:9px solid #4b2c15;
- box-shadow:0 0 0 3px #b47a37,0 0 80px #000;
- background:#090604;
-}
-
-.door {
- position:relative;
- background:repeating-linear-gradient(
- 90deg,#291608 0 12px,#75451f 13px 18px,#3a210f 21px 34px
- );
- border:5px solid #28170d;
- box-shadow:inset 0 0 0 3px #b17a3b,inset 0 0 40px #000;
- transition:transform 2s cubic-bezier(.7,.05,.2,1);
-}
-
-.door::before {
- content:"";
- position:absolute;
- inset:22px;
- border:3px solid #bd8849;
- box-shadow:inset 0 0 30px #000;
-}
-
-.door.left {transform-origin:left center}
-.door.right {transform-origin:right center}
-
-.door-intro.open .door.left {
- transform:rotateY(-115deg);
-}
-
-.door-intro.open .door.right {
- transform:rotateY(115deg);
-}
-
-.handle {
- position:absolute;
- top:50%;
- right:10px;
- width:17px;
- height:17px;
- border-radius:50%;
- background:radial-gradient(circle at 30% 30%,#fff0a2,#a66d21);
-}
-
-.right .handle {
- right:auto;
- left:10px;
-}
-
-.door-open {
- position:absolute;
- z-index:4;
- bottom:5%;
- left:50%;
- transform:translateX(-50%);
- border:0;
- border-radius:30px;
- background:linear-gradient(135deg,#ffe3a0,#f7bd43);
- padding:14px 25px;
- font-weight:900;
- color:#1a1004;
- white-space:nowrap;
- cursor:pointer;
-}
-
-.skip {
- position:absolute;
- right:18px;
- bottom:20px;
- z-index:4;
- border:1px solid #d4ad68;
- background:#120d07;
- color:#f4dfb9;
- border-radius:30px;
- padding:9px 14px;
- cursor:pointer;
+.reveal.show{
+  opacity:1;
+  transform:none;
 }
 
 /* MOBILE RESPONSIVE */
+@media(max-width:700px){
+  .door-frame{
+    width:91vw;
+    height:min(112vw,58svh);
+    min-height:300px;
+    padding:12px;
+    gap:8px;
+  }
+  .door{border-width:4px}
+  .door:before{border-width:4px}
+  .door:after{border-width:3px}
 
-@media(max-width:900px) {
- .hero {grid-template-columns:1fr .8fr}
- .about-grid,.skill-layout {grid-template-columns:1fr;gap:30px}
- .project-grid {grid-template-columns:repeat(2,1fr)}
- .timeline {grid-template-columns:repeat(3,1fr);gap:25px}
+  .nav{padding:14px 18px}
+  .menu-btn{display:block}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:58px;
+    left:0;
+    right:0;
+    background:#100d09;
+    padding:20px;
+    flex-direction:column;
+    border-bottom:1px solid #76552e;
+  }
+  .navlinks.open{display:flex}
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    min-height:auto;
+    padding-top:70px;
+  }
+  .hero p{margin:auto}
+  .hero-actions{justify-content:center}
+  .monogram{
+    width:205px;
+    grid-row:1;
+  }
+  section{padding:68px 20px}
+  .about-grid,.cards{grid-template-columns:1fr}
+  .contact-box{padding:24px}
 }
-
-@media(max-width:680px) {
- .wrap {width:calc(100% - 34px)}
- header {height:66px}
- .menu {display:block}
- .nav-cta {display:none}
-
- .navlinks {
-  display:none;
-  position:absolute;
-  top:65px;
-  left:17px;
-  right:17px;
-  padding:12px;
-  background:#10100e;
-  border:1px solid var(--line);
-  border-radius:15px;
-  flex-direction:column;
-  align-items:stretch;
-  gap:0;
- }
-
- .navlinks.open {display:flex}
-
- .navlinks a {
-  padding:14px 10px;
-  border-bottom:1px solid #ffffff10;
- }
-
- .hero {
-  grid-template-columns:1fr;
-  min-height:auto;
-  padding:55px 0 40px;
-  gap:5px;
- }
-
- .hero h1 {
-  font-size:clamp(62px,18vw,95px);
-  letter-spacing:-6px;
- }
-
- .hero-art {height:300px}
- .orbit {width:260px}
- .monogram {width:190px}
-
- .section {padding:65px 0}
- .about-grid {gap:25px}
-
- .stats {gap:8px}
- .stat {padding:13px}
- .stat b {font-size:20px}
-
- .project-grid {grid-template-columns:1fr}
- .project-art {height:165px}
-
- .timeline {
-  grid-template-columns:1fr;
-  gap:25px;
- }
-
- .milestone {
-  padding:0 0 0 25px;
-  border-top:0;
-  border-left:1px solid var(--gold);
- }
-
- .milestone::before {
-  top:0;
-  left:-7px;
- }
-
- .skill-grid {grid-template-columns:repeat(2,1fr)}
-
- .contact-box {
-  flex-direction:column;
-  align-items:flex-start;
-  padding:27px;
- }
-
- .footer-inner {flex-direction:column}
-
- .doors {
-  inset:29% 5% 17%;
-  border-width:7px;
- }
-
- .door {border-width:3px}
- .door::before {inset:14px}
-
- .door-title {top:13%}
- .door-title p {font-size:9px}
-
- .door-open {
-  bottom:7%;
-  padding:12px 18px;
-  font-size:12px;
- }
-}
-
-@media(prefers-reduced-motion:reduce) {
- html {scroll-behavior:auto}
- *,*::before,*::after {
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important;
- }
- .reveal {opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WOODEN DOOR INTRO -->
+<!-- INTRO DOORS -->
+<div id="intro">
+  <div class="intro-kicker">WELCOME TO MY PORTFOLIO</div>
+  <div class="intro-name">ABHISHEK</div>
+  <div class="intro-tag">DREAM · CODE · INNOVATE</div>
 
-<div class="door-intro" id="intro">
- <div class="door-title">
-  <small>WELCOME TO MY PORTFOLIO</small>
-  <h2>ABHISHEK</h2>
-  <p>DREAM · CODE · INNOVATE</p>
- </div>
+  <div class="door-frame" id="doorFrame">
+    <div class="door left"><span class="knob"></span></div>
+    <div class="door right"><span class="knob"></span></div>
+  </div>
 
- <div class="doors">
-  <div class="door left"><i class="handle"></i></div>
-  <div class="door right"><i class="handle"></i></div>
- </div>
-
- <button class="door-open" id="openDoors">OPEN THE DOORS ↗</button>
- <button class="skip" id="skipIntro">Skip intro</button>
+  <div class="intro-actions">
+    <button class="open-btn" id="openDoors">OPEN THE DOORS ↗</button>
+    <button class="skip-btn" id="skipIntro">Skip intro</button>
+  </div>
 </div>
 
-<!-- NAVBAR -->
+<!-- WEBSITE -->
+<div id="site">
 
 <header>
- <div class="wrap nav">
+  <nav class="nav">
+    <a class="logo" href="#home">A.</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
 
-  <a class="brand" href="#home">✦ ABHISHEK<span>.</span></a>
-
-  <nav class="navlinks" id="navlinks">
-   <a href="#home">Home</a>
-   <a href="#about">About</a>
-   <a href="#projects">Projects</a>
-   <a href="#journey">Journey</a>
-   <a href="#skills">Skills</a>
-   <a href="#contact">Contact</a>
+    <div class="navlinks" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
   </nav>
-
-  <a class="nav-cta" href="mailto:abhishekkumaryadav1800@gmail.com">Let's Connect ↗</a>
-
-  <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
-
- </div>
 </header>
 
 <main>
 
-<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-copy reveal">
+    <div class="eyebrow">WELCOME TO MY DIGITAL SPACE</div>
+    <h1>Hi, I'm<br><span>Abhishek.</span></h1>
+    <p>
+      A student, developer and technology enthusiast
+      who loves turning ideas into useful digital experiences.
+      I learn by building, experimenting and improving every day.
+    </p>
 
-<section class="wrap hero" id="home">
-
- <div class="hero-copy">
-
-  <div class="availability">
-   <span class="dot"></span>
-   LEARNING · BUILDING · CREATING
+    <div class="hero-actions">
+      <a class="btn primary" href="#projects">Explore my work</a>
+      <a class="btn" href="mailto:abhishekkumaryadav1800@gmail.com">Contact me</a>
+    </div>
   </div>
 
-  <p class="eyebrow">CREATIVE DEVELOPER / INDIA</p>
-
-  <h1>ABHI<span>SHEK</span></h1>
-
-  <div class="role">
-   Creative <span class="gold">Developer</span>
-  </div>
-
-  <p class="hero-desc">
-   Building the future, one project at a time.
-   I explore robotics, game development, Android apps
-   and modern web experiences.
-  </p>
-
-  <div class="chips">
-   <span>⌘ Robotics</span>
-   <span>◈ Game Dev</span>
-   <span>▣ Apps</span>
-   <span>◎ Web</span>
-   <span>✧ AI Explorer</span>
-  </div>
-
-  <div class="actions">
-   <a class="btn" href="#projects">Explore My Work ↗</a>
-   <a class="btn secondary" href="#about">About Me</a>
-  </div>
-
- </div>
-
- <div class="hero-art">
-  <div class="orbit"></div>
-  <div class="monogram">A.</div>
-  <div class="float-tag tag-one">✦ DREAM BIG</div>
-  <div class="float-tag tag-two">BUILD / CREATE</div>
-  <div class="float-tag tag-three">EST. 2024</div>
- </div>
-
+  <div class="monogram reveal"><span>A.</span></div>
 </section>
 
-<!-- ABOUT -->
-
-<section class="section" id="about">
- <div class="wrap about-grid reveal">
-
-  <div>
-   <p class="eyebrow">A LITTLE ABOUT ME</p>
-   <h2 class="section-heading">
-    Curiosity<br>into <span class="gold">creation.</span>
-   </h2>
-
-   <div class="about-note">
-    "Code. Create. Innovate."
-   </div>
-  </div>
-
-  <div>
-   <p class="about-copy">
-    I'm Abhishek Yadav, a curious developer, robotics enthusiast
-    and game creator. I enjoy turning ideas into real projects
-    through code, creativity and hands-on experiments.
-
-    From building Arduino robots to exploring Android development
-    and creating web experiences, every project teaches me
-    something new.
-   </p>
-
-   <div class="stats">
-    <div class="stat"><b>05+</b><span>PROJECT AREAS</span></div>
-    <div class="stat"><b>08+</b><span>TOOLS & SKILLS</span></div>
-    <div class="stat"><b>∞</b><span>IDEAS TO BUILD</span></div>
-   </div>
-  </div>
-
- </div>
-</section>
-
-<!-- PROJECTS -->
-
-<section class="section" id="projects">
- <div class="wrap">
-
-  <div class="projects-head reveal">
-   <p class="eyebrow">THINGS I'M BUILDING</p>
-   <h2 class="section-heading">
-    Selected <span class="gold">Projects.</span>
-   </h2>
-   <p class="section-lead">
-    Real ideas. Hands-on learning. Built one step at a time.
-   </p>
-  </div>
-
-  <div class="project-grid">
-
-   <article class="project reveal">
-    <div class="project-art robot">
-     <div class="project-symbol">⌁</div>
-    </div>
-    <div class="project-body">
-     <div class="project-meta">01 / ROBOTICS</div>
-     <h3>Obstacle Avoidance Robot</h3>
-     <p>Arduino-powered robot that detects obstacles and navigates its surroundings using sensors.</p>
-    </div>
-   </article>
-
-   <article class="project reveal">
-    <div class="project-art game">
-     <div class="project-symbol">◈</div>
-    </div>
-    <div class="project-body">
-     <div class="project-meta">02 / UNITY</div>
-     <h3>Unity Game Development</h3>
-     <p>Exploring 3D environments, player movement, camera systems and interactive gameplay.</p>
-    </div>
-   </article>
-
-   <article class="project reveal">
-    <div class="project-art app">
-     <div class="project-symbol">⌘</div>
-    </div>
-    <div class="project-body">
-     <div class="project-meta">03 / ANDROID</div>
-     <h3>Airlink App</h3>
-     <p>A nearby communication app concept focused on connecting devices without mobile data.</p>
-    </div>
-   </article>
-
-   <article class="project reveal">
-    <div class="project-art">
-     <div class="project-symbol">Q</div>
-    </div>
-    <div class="project-body">
-     <div class="project-meta">04 / EDUCATION</div>
-     <h3>QUIZ WORLD</h3>
-     <p>A multilingual quiz platform where learning meets game-style challenges.</p>
-    </div>
-   </article>
-
-   <article class="project reveal">
-    <div class="project-art">
-     <div class="project-symbol">&lt;/&gt;</div>
-    </div>
-    <div class="project-body">
-     <div class="project-meta">05 / WEB</div>
-     <h3>Web Development</h3>
-     <p>Creating responsive websites with modern layouts and interactive visual details.</p>
-    </div>
-   </article>
-
-  </div>
- </div>
-</section>
-
-<!-- JOURNEY -->
-
-<section class="section" id="journey">
- <div class="wrap reveal">
-
-  <p class="eyebrow">LEARNING · BUILDING · GROWING</p>
-
-  <h2 class="section-heading">
-   My <span class="gold">Journey.</span>
+<section id="about" class="reveal">
+  <div class="eyebrow">A LITTLE ABOUT ME</div>
+  <h2 class="section-title">
+    Building the <span class="gold">future</span>, one idea at a time.
   </h2>
 
-  <p class="section-lead">
-   Every new skill starts with curiosity and a first experiment.
-  </p>
+  <div class="about-grid">
+    <div class="panel">
+      <p>
+        I'm Abhishek, an aspiring developer interested in coding,
+        robotics, app development and game creation.
+        I enjoy exploring how technology works and using it
+        to solve real-world problems.
+      </p>
+    </div>
 
-  <div class="timeline">
-
-   <div class="milestone">
-    <time>2021–24</time>
-    <h3>School Life</h3>
-    <p>Learning, exploring and discovering technology.</p>
-   </div>
-
-   <div class="milestone">
-    <time>2024</time>
-    <h3>Started Coding</h3>
-    <p>Python, HTML and web fundamentals.</p>
-   </div>
-
-   <div class="milestone">
-    <time>2025</time>
-    <h3>Robotics Projects</h3>
-    <p>Arduino, sensors and electronics.</p>
-   </div>
-
-   <div class="milestone">
-    <time>2025</time>
-    <h3>Unity Game Dev</h3>
-    <p>Exploring 3D games and gameplay.</p>
-   </div>
-
-   <div class="milestone">
-    <time>FUTURE</time>
-    <h3>Build Bigger</h3>
-    <p>Keep learning. Keep creating.</p>
-   </div>
-
+    <div class="panel">
+      <p>
+        My current learning journey includes Python, web development,
+        Kotlin, Unity and Arduino. Every project is a chance to
+        learn something new and make the next version better.
+      </p>
+    </div>
   </div>
- </div>
 </section>
 
-<!-- SKILLS -->
+<section id="projects" class="reveal">
+  <div class="eyebrow">WHAT I'M WORKING ON</div>
+  <h2 class="section-title">Featured <span class="gold">Projects</span></h2>
+  <p class="section-intro">
+    A few experiments and builds from my technology journey.
+  </p>
 
-<section class="section" id="skills">
- <div class="wrap skill-layout reveal">
+  <div class="cards">
 
-  <div>
-   <p class="eyebrow">TOOLS I'M LEARNING</p>
-   <h2 class="section-heading">
-    My <span class="gold">Skills.</span>
-   </h2>
-   <p class="section-lead">
-    A growing toolkit for turning ideas into working projects.
-   </p>
+    <article class="project">
+      <div class="number">01 / ROBOTICS</div>
+      <h3>Obstacle Avoidance Robot</h3>
+      <p>
+        An Arduino-based robot that detects obstacles and navigates
+        its path using ultrasonic sensing and motor control.
+      </p>
+      <div class="tags">
+        <span>Arduino</span><span>C++</span><span>Robotics</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="number">02 / GAME DEVELOPMENT</div>
+      <h3>Unity Game Development</h3>
+      <p>
+        Learning 3D game development, player movement,
+        camera systems and interactive environments with Unity.
+      </p>
+      <div class="tags">
+        <span>Unity</span><span>C#</span><span>3D</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="number">03 / ANDROID</div>
+      <h3>Airlink App</h3>
+      <p>
+        An app concept exploring nearby device-to-device
+        communication and simple connection experiences.
+      </p>
+      <div class="tags">
+        <span>Kotlin</span><span>Android</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="number">04 / WEB APP</div>
+      <h3>QUIZ WORLD</h3>
+      <p>
+        An educational quiz platform concept with multiple subjects,
+        language options and a game-inspired learning experience.
+      </p>
+      <div class="tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="number">05 / CREATIVE TECH</div>
+      <h3>Web Development</h3>
+      <p>
+        Designing responsive websites with clean layouts,
+        smooth interactions and thoughtful user experiences.
+      </p>
+      <div class="tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span>
+      </div>
+    </article>
+
   </div>
+</section>
 
-  <div class="skill-grid">
-   <div class="skill"><b>Py</b><span>Python</span></div>
-   <div class="skill"><b>5</b><span>HTML</span></div>
-   <div class="skill"><b>3</b><span>CSS</span></div>
-   <div class="skill"><b>JS</b><sp
+<section id="journey" class="reveal">
+  <div class="eyebrow">MY PROGRESS</div>
+  <h2 class="section-title">Learning <span class="gold">Journey</span></h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>Exploring Technology</h3>
+      <p>
+        Started learning computer fundamentals, coding
+        and how digital tools work.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Building Projects</h3>
+      <p>
+        Practised web development and began experimenting
+        with Arduino robotics and Android development.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Creating What's Next</h3>
+      <p>
+        Continuing to learn Python, Kotlin, Unity and modern
+        web technologies through hands-on projects.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="eyebrow">TOOLS I EXPLORE</div>
+  <h2 class="section-title">Skills & <span class="gold">Technologies</span></h2>
+
+  <div class="skills">
+    <span>Python</span>
+    <span>HTML5</span>
+    <span>CSS3</span>
+    <span>JavaScript</span>
+    <span>Kotlin</span>
+    <span>Unity</span>
+    <span>C#</span>
+    <span>Arduino</span>
+    <span>GitHub</span>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="eyebrow">LET'S CONNECT</div>
+  <h2 class="section-title">
+    Have an idea? <span class="gold">Let's talk.</span>
+  </h2>
+
+  <div class="contact-box">
+    <h3>Get in touch</h3>
+    <p>
+      For project discussions, collaborations or just to say hello,
+      you can reach me by email.
+    </p>
+
+    <a class="btn primary"
+       href="mailto:abhishekkumaryadav1800@gmail.com">
+       abhishekkumaryadav1800@gmail.com ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Abhishek. DREAM · CODE · INNOVATE
+</footer>
+
+</div>
+
+<script>
+(() => {
+  const intro = document.getElementById("intro");
+  const site = document.getElementById("site");
+  let entered = false;
+
+  function enterPortfolio(openDoors) {
+    if (entered) return;
+    entered = true;
+
+    if (openDoors) {
+      intro.classList.add("opening");
+    } else {
+      intro.classList.add("done");
+    }
+
+    setTimeout(() => {
+      intro.classList.add("done");
+      site.classList.add("visible");
+      document.body.style.overflowY = "auto";
+    }, openDoors ? 1750 : 0);
+  }
+
+  // Open doors button
+  document.getElementById("openDoors")
+    .addEventListener("click", () => enterPortfolio(true));
+
+  // Skip intro
+  document.getElementById("skipIntro")
+    .addEventListener("click", () => enterPortfolio(false));
+
+  // Tap on the doors
+  document.getElementById("doorFrame")
+    .addEventListener("click", () => enterPortfolio(true));
+
+  // Mobile navigation
+  const menu = document.getElementById("menuBtn");
+  const links = document.getElementById("navLinks");
+
+  menu.addEventListener("click", () => {
+    links.classList.toggle("open");
+  });
+
+  links.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      links.classList.remove("open");
+    });
+  });
+
+  // Current year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+
+  // Hide website scroll until intro is completed
+  document.body.style.overflowY = "hidden";
+})();
+</script>
+
+</body>
+</html>
